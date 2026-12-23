@@ -1,19 +1,125 @@
-# React + Vite
+# The Wild Oasis (34-Heaven)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An internal boutique hotel management dashboard built with **React**, **Vite**, **TanStack React Query (v4)**, **React Hook Form**, **styled-components**, and **Supabase**. The application streamlines cabin inventory management, booking lifecycles, guest check-ins/check-outs, staff accounts, and operational analytics.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Key Features
 
-## React Compiler
+- **Authentication & Access Control**: Email/password sign-in via Supabase Auth, protected routes, current-user profile updates, and staff user registration.
+- **Dashboard & Analytics**: Real-time KPI summaries (bookings, sales, check-ins, occupancy rate), recent stay activity, stay-duration charts, and sales-over-time visualizations.
+- **Cabins Management**: Full CRUD workflows (create, edit, duplicate, delete) with capacity, pricing, discount, photo upload to Supabase Storage, and status filtering.
+- **Bookings Operations**: Paginated booking tables, filtering by status (`unconfirmed`, `checked-in`, `checked-out`), sorting, detailed booking views, check-in flows (with optional breakfast add-on), check-out transitions, and booking deletion.
+- **Hotel Settings**: Persistent configuration for minimum/maximum nights per booking, maximum guests per cabin, and breakfast pricing.
+- **Theme Support**: Global Dark Mode / Light Mode toggle persisted across sessions via CSS custom property design tokens.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+---
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+## Tech Stack
 
-## Expanding the ESLint configuration
+| Layer | Technologies |
+| :--- | :--- |
+| **Framework & Build** | React, Vite |
+| **Server State & Data** | TanStack React Query v4, Supabase (PostgreSQL, Auth, Storage) |
+| **Forms & Routing** | React Hook Form, React Router |
+| **Styling** | styled-components, CSS custom property design tokens |
+| **Tooling & Quality** | ESLint, Git / GitHub |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## Architecture & Conventions
+
+- **Unidirectional Dependency Flow**: `services` (Supabase API calls) -> `hooks` (React Query queries/mutations & UI state) -> `components` / `pages`.
+- **Feature-Oriented Structure**: Domain logic is grouped by feature (`authentication`, `bookings`, `cabins`, `check-in-out`, `dashboard`, `settings`) with shared primitives in `ui/` and global tokens/styles in `styles/`.
+- **Cache Invalidation**: Mutations invalidate or update targeted React Query keys so tables, drawers, and dashboard metrics stay synchronized without full reloads.
+
+---
+
+## Project Structure
+
+```text
+34-Heaven/
+├── public/
+├── src/
+│   ├── features/
+│   │   ├── authentication/
+│   │   ├── bookings/
+│   │   ├── cabins/
+│   │   ├── check-in-out/
+│   │   ├── dashboard/
+│   │   └── settings/
+│   ├── hooks/
+│   ├── pages/
+│   ├── services/
+│   ├── styles/
+│   ├── ui/
+│   ├── utils/
+│   ├── App.jsx
+│   └── main.jsx
+├── .env.example
+├── .gitignore
+├── index.html
+├── package.json
+└── vite.config.js
+```
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- **Node.js** (LTS recommended) and `npm`
+- A **Supabase** project with tables for `cabins`, `bookings`, `guests`, and `settings`, plus a storage bucket for cabin images
+
+### 1. Clone & Install
+
+```bash
+git clone https://github.com/moazkhaleddev-pixel/Heaven.git
+cd Heaven
+npm install
+```
+
+### 2. Configure Environment Variables
+
+Create a `.env` file in the project root (ignored by Git):
+
+```env
+VITE_SUPABASE_URL=your_supabase_project_url
+VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
+
+### 3. Run Locally
+
+```bash
+npm run dev
+```
+
+### 4. Build for Production
+
+```bash
+npm run build
+npm run preview
+```
+
+---
+
+## Database & Security Notes
+
+- Keep `.env` out of version control and rotate keys immediately if ever exposed.
+- Configure **Supabase Row Level Security (RLS)** policies on `cabins`, `bookings`, `guests`, and `settings` so only authenticated staff can read or mutate operational records.
+- Ensure Supabase Storage bucket policies allow authorized uploads and public/signed reads matching your client configuration.
+
+---
+
+## Roadmap / Current Status
+
+- Core cabin, booking, check-in/check-out, and settings modules
+- Authentication flows, dashboard analytics, and Dark Mode polish
+
+---
+
+## Author
+
+**Moaz Khaled** — Junior Front-End Developer (React Ecosystem & CS Undergraduate)  
+GitHub: [moazkhaleddev-pixel](https://github.com/moazkhaleddev-pixel)
