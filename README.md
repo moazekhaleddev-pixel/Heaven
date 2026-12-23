@@ -85,8 +85,9 @@ npm install
 Create a `.env` file in the project root (ignored by Git):
 
 ```env
-VITE_SUPABASE_URL=your_supabase_project_url
-VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+VITE_SUPABASE_PUKETS_URL=PUKETS_URL
+VITE_SUPABASE_URL=SUPABASE_URL
+VITE_SUPABASE_KEY=SUPABASE_ANON_API_KEY
 ```
 
 ### 3. Run Locally
