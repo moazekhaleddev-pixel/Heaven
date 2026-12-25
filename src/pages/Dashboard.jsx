@@ -3,6 +3,7 @@ import Filters from "../ui/Filters";
 import Heading from "../ui/Heading";
 import PageHeader from "../ui/PageHeader";
 import Text from "../ui/Text";
+import DashboardLayout from "../features/dashboard/DashboardLayout";
 
 const DashboardFilterWraper = styled.div`
   display: flex;
@@ -11,9 +12,9 @@ const DashboardFilterWraper = styled.div`
   padding: var(--space-4) var(--space-5);
   border: var(--border);
   border-radius: var(--radius-md);
-  background-color: var(--bg-surface) ;
+  background-color: var(--bg-surface);
 
-  & > button{
+  & > button {
     border-radius: var(--radius-md) !important;
     min-width: fit-content;
     font-size: var(--text-lg);
@@ -22,6 +23,9 @@ const DashboardFilterWraper = styled.div`
   }
 `;
 export default function Dashboard() {
+ 
+  
+
   return (
     <>
       <Heading as="h1" fontSize="var(--text-4xl)">
@@ -39,6 +43,7 @@ export default function Dashboard() {
           </Filters>
         </DashboardFilterWraper>
       </PageHeader>
+      <DashboardLayout></DashboardLayout>
     </>
   );
 }

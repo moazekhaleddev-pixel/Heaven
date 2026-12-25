@@ -8,10 +8,10 @@ export function useRecentBookings() {
   const numDays = Number(searchParams.get("last")) || 7;
   const queryDate = subDays(new Date(), numDays).toISOString();
 
-  const { data: recentBookings, isLoading } = useQuery({
+  const { data: recentBookings, isLoading ,error} = useQuery({
     queryFn: () => getRecentBookings(queryDate),
     queryKey: ["recentBookings", numDays],
   });
 
-  return { isLoading, recentBookings };
+  return { isLoading, recentBookings ,error};
 }

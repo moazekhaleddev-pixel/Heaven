@@ -8,7 +8,7 @@ export function useRecentStays() {
   const numDays = Number(searchParams.get("last")) || 7;
   const queryDate = subDays(new Date(), numDays).toISOString();
 
-  const { data: recentStays, isLoading } = useQuery({
+  const { data: recentStays, isLoading,error } = useQuery({
     queryFn: () => getRecentStays(queryDate),
     queryKey: ["recentStays", numDays],
   });
@@ -17,5 +17,5 @@ export function useRecentStays() {
     ({ status }) => status === "checked-out" || status === "checked-in",
   );
 
-  return { isLoading, recentStays, confirmedStays };
+  return { isLoading, recentStays, confirmedStays ,error};
 }
