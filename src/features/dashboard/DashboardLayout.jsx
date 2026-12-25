@@ -3,7 +3,6 @@ import { useRecentBookings } from "../../hooks/useRecentBookings";
 import { useRecentStays } from "../../hooks/useRecentStays";
 import { formatCurrency } from "../../utils/helpers";
 import { useSearchParams } from "react-router-dom";
-import Text from "../../ui/Text";
 import { useCabins } from "../../hooks/useCabins";
 import ErrorState from "../../ui/ErrorState";
 import Stats from "./Stats";
@@ -14,13 +13,17 @@ import {
   CalendarDaysIcon,
   ChartNoAxesColumn,
 } from "lucide-react";
-import Bookings from "../../pages/Bookings";
+import StatsSkeleton from "./StatsSkeleton";
 const StyledDashboardLayout = styled.div`
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
   margin-top: var(--space-6);
 `;
+
+function toSafeNumber(value) {
+  return Number.isFinite(value) ? value : 0;
+}
 
 export default function DashboardLayout() {
   const {
@@ -47,26 +50,33 @@ export default function DashboardLayout() {
     select: (cabins) => cabins.length,
   });
 
-  const bookingsNum = recentBookings?.length;
-  const sales = formatCurrency(
+  const bookingsNum = toSafeNumber(recentBookings?.length);
+  const salesTotal = toSafeNumber(
     recentBookings?.reduce(
-      (cur, { total_price: totalPrice }) => totalPrice + cur,
+      (total, { total_price: totalPrice }) =>
+        total + toSafeNumber(totalPrice),
       0,
     ),
   );
-  const checkIns = confirmedStays?.filter(
-    ({ status }) => status === "checked-in",
-  ).length;
+  const sales = formatCurrency(salesTotal);
+  const checkIns = toSafeNumber(
+    confirmedStays?.filter(({ status }) => status === "checked-in").length,
+  );
 
-  const occupiedNights =
-    confirmedStays?.reduce((acc, cur) => acc + (cur.nights_num ?? 0), 0) ?? 0;
+  const occupiedNights = toSafeNumber(
+    confirmedStays?.reduce(
+      (total, cur) => total + toSafeNumber(cur.nights_num),
+      0,
+    ),
+  );
 
-  const availableNights = numDays * (cabinsCount ?? 0);
+  const availableNights = toSafeNumber(numDays) * toSafeNumber(cabinsCount);
 
-  const occupancy =
+  const occupancy = toSafeNumber(
     availableNights > 0
       ? Math.round((occupiedNights / availableNights) * 100)
-      : 0;
+      : 0,
+  );
   const isLoadingPage =
     isLoading || isLoadingRecentBookings || isLoadingRecentStays;
 
@@ -79,32 +89,36 @@ export default function DashboardLayout() {
     );
   return (
     <StyledDashboardLayout>
-      <Stats isLoading={isLoadingPage}>
-        <Stat
-          icon={CalendarDaysIcon}
-          title={"BOOKINGS"}
-          iconColor="var(--blue-500)"
-          value={bookingsNum}
-        />
-        <Stat
-          icon={Banknote}
-          title={"SALES"}
-          iconColor="var(--green-500)"
-          value={sales}
-        />
-        <Stat
-          icon={CalendarCheck}
-          title={"CHECK INS"}
-          iconColor="var(--violet-500)"
-          value={checkIns}
-        />
-        <Stat
-          icon={ChartNoAxesColumn}
-          title={"Occupancy rate"}
-          iconColor="var(--amber-500)"
-          value={`${occupancy}%`}
-        />
-      </Stats>
+      {isLoading ? (
+        <StatsSkeleton />
+      ) : (
+        <Stats isLoading={isLoadingPage}>
+          <Stat
+            icon={CalendarDaysIcon}
+            title={"BOOKINGS"}
+            iconColor="var(--blue-500)"
+            value={bookingsNum}
+          />
+          <Stat
+            icon={Banknote}
+            title={"SALES"}
+            iconColor="var(--green-500)"
+            value={sales}
+          />
+          <Stat
+            icon={CalendarCheck}
+            title={"CHECK INS"}
+            iconColor="var(--violet-500)"
+            value={checkIns}
+          />
+          <Stat
+            icon={ChartNoAxesColumn}
+            title={"Occupancy rate"}
+            iconColor="var(--amber-500)"
+            value={`${occupancy}%`}
+          />
+        </Stats>
+      )}
     </StyledDashboardLayout>
   );
 }

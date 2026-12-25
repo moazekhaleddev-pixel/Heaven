@@ -53,6 +53,7 @@
 
 - [x] Dashboard Stats flex wrapper (`src/features/dashboard/Stats.jsx`) — responsive flex-wrap container with token-based gap and child sizing; not yet integrated.
 
+- [x] Dashboard Stats UI pieces (`src/features/dashboard/Stat.jsx`, `Stats.jsx`, `StatsSkeleton.jsx`) — reusable stat card, responsive flex wrapper, and 4-card loading skeleton; not yet integrated into DashboardLayout.
 ---
 
 ## In Progress

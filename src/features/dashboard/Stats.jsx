@@ -11,7 +11,6 @@ const StyledStats = styled.div`
   }
 `;
 
-export default function Stats({ children,isLoading }) {
-  if(isLoading) return "loading"
+export default function Stats({ children }) {
   return <StyledStats>{children}</StyledStats>;
 }
