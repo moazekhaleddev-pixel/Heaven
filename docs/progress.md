@@ -51,6 +51,8 @@
 
 - [x] Dashboard Stat card component (`src/features/dashboard/Stat.jsx`) — reusable stat card with circular icon, uppercase title, value, and token-based styling; not yet integrated.
 
+- [x] Dashboard Stats flex wrapper (`src/features/dashboard/Stats.jsx`) — responsive flex-wrap container with token-based gap and child sizing; not yet integrated.
+
 ---
 
 ## In Progress
