@@ -8,7 +8,7 @@ import { useGetBookings } from "../../hooks/useGetBookings";
 import ErrorState from "../../ui/ErrorState";
 import Menus from "../../ui/Menus";
 import BookingsEmptyState from "./BookingsEmptyState";
-import BookingsMenu from "./BookingsMenu";
+import BookingsMenu from "../../ui/BookingsMenu";
 
 export default function BookingsCards() {
   const {

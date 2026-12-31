@@ -5,7 +5,7 @@ import Modal from "../../ui/Modal";
 import CheckoutConfirmation from "../../ui/CheckoutConfirmation";
 import Heading from "../../ui/Heading";
 import Text from "../../ui/Text";
-import DeleteBooking from "../bookings/DeleteBooking";
+import DeleteBooking from "../../ui/DeleteBooking";
 import {
   ArrowDownNarrowWide,
   ArrowUpWideNarrow,

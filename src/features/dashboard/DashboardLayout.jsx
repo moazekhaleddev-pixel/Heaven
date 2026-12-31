@@ -49,7 +49,7 @@ export default function DashboardLayout() {
   } = useCabins({
     select: (cabins) => cabins.length,
   });
-  console.log(confirmedStays)
+
   const bookingsNum = toSafeNumber(recentBookings?.length);
   const salesTotal = toSafeNumber(
     recentBookings?.reduce(

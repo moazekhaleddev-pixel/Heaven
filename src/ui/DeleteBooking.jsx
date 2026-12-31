@@ -1,7 +1,7 @@
-import { useDeleteBooking } from "../../hooks/useDeleteBooking";
-import DeletionConfermation from "../../ui/DeletionConfermation";
-import Heading from "../../ui/Heading";
-import Text from "../../ui/Text";
+import { useDeleteBooking } from "../hooks/useDeleteBooking";
+import DeletionConfermation from "./DeletionConfermation";
+import Heading from "./Heading";
+import Text from "./Text";
 
 export default function DeleteBooking({
   bookingId,
@@ -27,7 +27,7 @@ export default function DeleteBooking({
       <Heading as="h2">Delete this Booking?</Heading>
       <Text
         fontSize="var(--text-lg)"
-        style={{ marginBottom: "var(--space-3)" }}
+        margin="0 0 var(--space-3)"
       >
         #{bookingId} will be removed from your bookings. This can’t be undone.
       </Text>
