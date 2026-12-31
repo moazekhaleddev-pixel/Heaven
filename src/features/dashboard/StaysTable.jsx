@@ -10,7 +10,7 @@ import BookingsMenu from "../../ui/BookingsMenu";
 import StayGuestFlag from "./StayGuestFlag";
 
 const tableConfig = {
-  grid: "3.6rem minmax(0, 1.6fr) minmax(0, 1.8fr) 10.8rem 7.2rem 3.2rem",
+  grid: "0.6fr 2fr 2.4fr 1.4fr 1fr 3.2rem",
   minWidth: "76rem",
   columns: ["Cabin", "Guest", "Dates", "Status", "Amount", ""],
 };
