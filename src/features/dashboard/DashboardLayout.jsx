@@ -14,6 +14,7 @@ import {
   ChartNoAxesColumn,
 } from "lucide-react";
 import StatsSkeleton from "./StatsSkeleton";
+import StaysSection from "./StaysSection";
 const StyledDashboardLayout = styled.div`
   display: flex;
   flex-direction: column;
@@ -39,7 +40,7 @@ export default function DashboardLayout() {
     recentStays,
     isLoading: isLoadingRecentStays,
     confirmedStays,
-    errorRecentStays,
+    error: errorRecentStays,
   } = useRecentStays();
 
   const {
@@ -119,6 +120,11 @@ export default function DashboardLayout() {
           />
         </Stats>
       )}
+      <StaysSection
+        confirmedStays={confirmedStays}
+        recentStays={recentStays}
+        isLoading={isLoadingRecentStays}
+      />
     </StyledDashboardLayout>
   );
 }
