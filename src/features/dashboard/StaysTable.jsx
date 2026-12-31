@@ -11,7 +11,7 @@ import StayGuestFlag from "./StayGuestFlag";
 
 const tableConfig = {
   grid: "3.6rem minmax(0, 1.6fr) minmax(0, 1.8fr) 10.8rem 7.2rem 3.2rem",
-  minWidth: "46rem",
+  minWidth: "76rem",
   columns: ["Cabin", "Guest", "Dates", "Status", "Amount", ""],
 };
 

@@ -35,6 +35,7 @@ export default function BookingsTable() {
           marginTop: "2rem",
         }}
         grid="0.6fr 2fr 2.4fr 1.4fr 1fr 3.2rem"
+        minWidth="76rem"
       >
         <Table.TableHeader>
           <div>cabin</div>

@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { useRecentBookings } from "../../hooks/useRecentBookings";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { useRecentStays } from "../../hooks/useRecentStays";
 import { useTodaysActivity } from "../../hooks/useTodaysActivity";
 import { formatCurrency } from "../../utils/helpers";
@@ -16,6 +17,9 @@ import {
 } from "lucide-react";
 import StatsSkeleton from "./StatsSkeleton";
 import StaysSection from "./StaysSection";
+import StaysSkeleton from "./StaysSkeleton";
+import StayDurationChart from "./StayDurationChart";
+import StayDurationSkeleton from "./StayDurationSkeleton";
 import SalesChart from "./SalesChart";
 import SalesSkeleton from "./SalesSkeleton";
 const StyledDashboardLayout = styled.div`
@@ -25,11 +29,26 @@ const StyledDashboardLayout = styled.div`
   margin-top: var(--space-6);
 `;
 
+const ChartsGrid = styled.div`
+  display: grid;
+  grid-template-columns: ${({ $isCompact }) => $isCompact ? "minmax(0, 1fr)" : "minmax(0, 2fr) minmax(0, 3fr)"};
+  align-items: stretch;
+  gap: var(--space-6);
+
+  & > * {
+    min-width: 0;
+  }
+`;
+
 function toSafeNumber(value) {
   return Number.isFinite(value) ? value : 0;
 }
 
 export default function DashboardLayout() {
+  const isCompact = useMediaQuery("(max-width: 900px)");
+  const variant = isCompact ? "cards" : "table";
+  const legendPosition = isCompact ? "bottom" : "side";
+
   const {
     recentBookings,
     isLoading: isLoadingRecentBookings,
@@ -129,15 +148,23 @@ export default function DashboardLayout() {
           />
         </Stats>
       )}
-      <StaysSection
-        todaysStays={todaysStays}
-        recentStays={recentStays}
-        isLoading={isLoadingPage}
-      />
+      <ChartsGrid $isCompact={isCompact}>
+        {isLoadingPage ? (
+          <>
+            <StayDurationSkeleton legendPosition={legendPosition} />
+            <SalesSkeleton />
+          </>
+        ) : (
+          <>
+            <StayDurationChart recentStays={recentStays} legendPosition={legendPosition} />
+            <SalesChart recentBookings={recentBookings} numDays={numDays} />
+          </>
+        )}
+      </ChartsGrid>
       {isLoadingPage ? (
-        <SalesSkeleton />
+        <StaysSkeleton variant={variant} />
       ) : (
-        <SalesChart recentBookings={recentBookings} numDays={numDays} />
+        <StaysSection todaysStays={todaysStays} variant={variant} />
       )}
     </StyledDashboardLayout>
   );
