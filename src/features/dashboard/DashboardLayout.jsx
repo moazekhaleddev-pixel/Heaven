@@ -16,6 +16,8 @@ import {
 } from "lucide-react";
 import StatsSkeleton from "./StatsSkeleton";
 import StaysSection from "./StaysSection";
+import SalesChart from "./SalesChart";
+import SalesSkeleton from "./SalesSkeleton";
 const StyledDashboardLayout = styled.div`
   display: flex;
   flex-direction: column;
@@ -132,6 +134,11 @@ export default function DashboardLayout() {
         recentStays={recentStays}
         isLoading={isLoadingPage}
       />
+      {isLoadingPage ? (
+        <SalesSkeleton />
+      ) : (
+        <SalesChart recentBookings={recentBookings} numDays={numDays} />
+      )}
     </StyledDashboardLayout>
   );
 }
