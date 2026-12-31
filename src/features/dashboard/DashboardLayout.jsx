@@ -30,7 +30,7 @@ export default function DashboardLayout() {
   const {
     recentBookings,
     isLoading: isLoadingRecentBookings,
-    errorRecentBookings,
+    error: errorRecentBookings,
   } = useRecentBookings();
 
   const [searchParams] = useSearchParams();

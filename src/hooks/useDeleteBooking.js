@@ -10,6 +10,12 @@ export function useDeleteBooking() {
       queryClient.invalidateQueries({
         queryKey: ["bookings"],
       });
+      queryClient.invalidateQueries({
+        queryKey: ["recentStays"],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["recentBookings"],
+      });
       toast.success("Booking deleted successfully");
     },
     onError: (err) => {
