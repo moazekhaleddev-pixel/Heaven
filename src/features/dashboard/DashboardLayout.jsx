@@ -1,6 +1,7 @@
 import styled from "styled-components";
 import { useRecentBookings } from "../../hooks/useRecentBookings";
 import { useRecentStays } from "../../hooks/useRecentStays";
+import { useTodaysActivity } from "../../hooks/useTodaysActivity";
 import { formatCurrency } from "../../utils/helpers";
 import { useSearchParams } from "react-router-dom";
 import { useCabins } from "../../hooks/useCabins";
@@ -44,6 +45,12 @@ export default function DashboardLayout() {
   } = useRecentStays();
 
   const {
+    todaysStays,
+    isLoading: isLoadingTodaysActivity,
+    error: errorTodaysActivity,
+  } = useTodaysActivity();
+
+  const {
     data: cabinsCount,
     isLoading,
     error,
@@ -79,9 +86,9 @@ export default function DashboardLayout() {
       : 0,
   );
   const isLoadingPage =
-    isLoading || isLoadingRecentBookings || isLoadingRecentStays;
+    isLoading || isLoadingRecentBookings || isLoadingRecentStays || isLoadingTodaysActivity;
 
-  if (error || errorRecentBookings || errorRecentStays)
+  if (error || errorRecentBookings || errorRecentStays || errorTodaysActivity)
     return (
       <ErrorState
         title="Couldn't load Dashboard"
@@ -121,7 +128,7 @@ export default function DashboardLayout() {
         </Stats>
       )}
       <StaysSection
-        confirmedStays={confirmedStays}
+        todaysStays={todaysStays}
         recentStays={recentStays}
         isLoading={isLoadingPage}
       />

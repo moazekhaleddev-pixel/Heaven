@@ -15,6 +15,9 @@ export function useCheckIn() {
         queryKey: ["bookings", bookingId],
       });
       queryClient.invalidateQueries({ active: true });
+      queryClient.invalidateQueries({
+        queryKey: ["todaysActivity"],
+      });
     },
     onError: (err) => {
       toast.error(err.message);

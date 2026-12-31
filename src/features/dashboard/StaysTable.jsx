@@ -44,13 +44,13 @@ function getStayDates(startDate, endDate, nights) {
   };
 }
 
-export default function StaysTable({ confirmedStays }) {
-  if (!confirmedStays?.length) {
+export default function StaysTable({ todaysStays }) {
+  if (!todaysStays?.length) {
     return (
       <EmptyState
         variant="plain"
-        title="No confirmed stays"
-        message="No checked-in or checked-out stays were found for this period."
+        title="No activity today"
+        message="No check-ins or check-outs are scheduled for today."
       />
     );
   }
@@ -66,33 +66,33 @@ export default function StaysTable({ confirmedStays }) {
           ))}
         </Table.TableHeader>
         <Table.TableBody
-          data={confirmedStays}
+          data={todaysStays}
           render={({ id, cabins, guests, start_date, end_date, nights_num, status, total_price }) => {
             const dates = getStayDates(start_date, end_date, nights_num);
 
             return (
             <Table.TableRow key={id}>
-              <Text as="span" fontSize="var(--text-sm)">{cabins?.name ?? "—"}</Text>
+              <Text as="span">{cabins?.name ?? "—"}</Text>
               <Cell>
                 <GuestName>
                   {guests?.country_flag && <StayGuestFlag src={guests.country_flag} alt="" />}
-                  <PrimaryText as="span" fontSize="var(--text-sm)">
+                  <PrimaryText as="span">
                     {guests?.full_name ?? "—"}
                   </PrimaryText>
                 </GuestName>
-                {guests?.email && <Text as="span" fontSize="var(--text-xs)">{guests.email}</Text>}
+                {guests?.email && <Text as="span">{guests.email}</Text>}
               </Cell>
               <Cell>
-                <PrimaryText as="span" fontSize="var(--text-sm)">{dates.duration}</PrimaryText>
-                {dates.range && <Text as="span" fontSize="var(--text-xs)">{dates.range}</Text>}
+                <PrimaryText as="span">{dates.duration}</PrimaryText>
+                {dates.range && <Text as="span">{dates.range}</Text>}
               </Cell>
-              <BookingStatus $status={status} $fontSize="var(--text-xs)">
+              <BookingStatus $status={status}>
                 <span />
-                {status === "checked-in" ? "checked in" : "checked out"}
+                {status === "unconfirmed" ? "unconfirmed" : status === "checked-in" ? "checked in" : status === "checked-out" ? "checked out" : ""}
               </BookingStatus>
-              <PrimaryText as="span" fontSize="var(--text-xs)">
+              <Text as="span" fontWeight="var(--weight-bold)">
                 {formatCurrency(total_price)}
-              </PrimaryText>
+              </Text>
               <BookingsMenu id={id} status={status} />
             </Table.TableRow>
             );

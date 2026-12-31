@@ -8,7 +8,7 @@ const TooltipContent = styled.div`
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   font-family: var(--font-body);
-  font-size: var(--text-sm);
+  font-size: var(--text-md);
   font-weight: var(--weight-semibold);
 `;
 

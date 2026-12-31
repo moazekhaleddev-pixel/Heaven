@@ -39,7 +39,7 @@ const CardsArea = styled.div`
   padding: var(--space-4);
 `;
 
-export default function StaysSection({ confirmedStays, recentStays, isLoading }) {
+export default function StaysSection({ todaysStays, recentStays, isLoading }) {
   const isWide = useMediaQuery("(min-width: 1440px)");
   const isDesktop = useMediaQuery("(min-width: 1024px)");
   const isTablet = useMediaQuery("(min-width: 640px)");
@@ -57,16 +57,16 @@ export default function StaysSection({ confirmedStays, recentStays, isLoading })
         <>
           <ContentPanel>
             <PanelHeader>
-              <Heading as="h3">Confirmed stays</Heading>
-              <Text fontSize="var(--text-sm)">
-                {confirmedStays?.length ?? 0} checked-in or checked-out stays
+              <Heading as="h3">Today's activity</Heading>
+              <Text>
+                {todaysStays?.length ?? 0} bookings with a check-in or check-out today
               </Text>
             </PanelHeader>
             {showTable ? (
-              <StaysTable confirmedStays={confirmedStays} />
+              <StaysTable todaysStays={todaysStays} />
             ) : (
               <CardsArea>
-                <StaysCards confirmedStays={confirmedStays} />
+                <StaysCards todaysStays={todaysStays} />
               </CardsArea>
             )}
           </ContentPanel>

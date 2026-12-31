@@ -63,7 +63,7 @@ const CenterValue = styled.text`
 const CenterCaption = styled.text`
   fill: var(--text-secondary);
   font-family: var(--font-body);
-  font-size: var(--text-sm);
+  font-size: var(--text-md);
 `;
 
 const Legend = styled.ul`
@@ -149,8 +149,8 @@ export default function StayDurationChart({ recentStays, legendPosition }) {
             {data.map(({ name, value, fill }) => (
               <LegendRow key={name}>
                 <LegendDot $fill={fill} aria-hidden="true" />
-                <Text as="span" fontSize="var(--text-sm)">{name}</Text>
-                <LegendCount as="span" fontSize="var(--text-sm)">{value}</LegendCount>
+                <Text as="span">{name}</Text>
+                <LegendCount as="span">{value}</LegendCount>
               </LegendRow>
             ))}
           </Legend>

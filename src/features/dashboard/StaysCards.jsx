@@ -27,13 +27,13 @@ function getStayDates(startDate, endDate, nights) {
   };
 }
 
-export default function StaysCards({ confirmedStays }) {
-  if (!confirmedStays?.length) {
+export default function StaysCards({ todaysStays }) {
+  if (!todaysStays?.length) {
     return (
       <EmptyState
         variant="plain"
-        title="No confirmed stays"
-        message="No checked-in or checked-out stays were found for this period."
+        title="No activity today"
+        message="No check-ins or check-outs are scheduled for today."
       />
     );
   }
@@ -41,7 +41,7 @@ export default function StaysCards({ confirmedStays }) {
   return (
     <Menus>
       <CardList>
-        {confirmedStays.map(({ id, cabins, guests, start_date, end_date, nights_num, status, total_price }) => {
+        {todaysStays.map(({ id, cabins, guests, start_date, end_date, nights_num, status, total_price }) => {
           const dates = getStayDates(start_date, end_date, nights_num);
 
           return (
@@ -64,7 +64,7 @@ export default function StaysCards({ confirmedStays }) {
               <CardList.Row>
                 <BookingStatus $status={status}>
                   <span />
-                  {status === "checked-in" ? "checked in" : "checked out"}
+                  {status === "unconfirmed" ? "unconfirmed" : status === "checked-in" ? "checked in" : status === "checked-out" ? "checked out" : ""}
                 </BookingStatus>
                 <Text as="span" fontWeight="var(--weight-bold)">{formatCurrency(total_price)}</Text>
               </CardList.Row>

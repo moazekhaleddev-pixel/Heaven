@@ -18,7 +18,7 @@ const SkeletonBlock = styled.div`
   flex-shrink: 0;
   width: ${({ $width }) => $width || "100%"};
   max-width: 100%;
-  height: ${({ $height }) => $height || "var(--space-2)"};
+  height: ${({ $height }) => $height || "var(--space-5)"};
   border-radius: var(--radius-full);
   ${shimmer}
 `;
@@ -105,8 +105,8 @@ export default function StaysSkeleton({ variant, legendPosition }) {
     <>
       <ContentPanel aria-hidden="true">
         <PanelHeader>
-          <SkeletonBlock $width="calc(var(--space-16) * 1.25)" $height="var(--space-5)" />
-          <SkeletonBlock $width="calc(var(--space-16) * 2.5)" $height="var(--space-3)" />
+          <SkeletonBlock $width="calc(var(--space-16) * 1.25)" $height="var(--space-6)" />
+          <SkeletonBlock $width="calc(var(--space-16) * 2.5)" $height="var(--space-5)" />
         </PanelHeader>
         {variant === "table" ? (
           <Table grid={grid} minWidth={minWidth} embedded>
@@ -117,18 +117,18 @@ export default function StaysSkeleton({ variant, legendPosition }) {
               data={rows}
               render={(row) => (
                 <Table.TableRow key={row}>
-                  <SkeletonBlock $width="var(--space-6)" $height="var(--space-3)" />
+                  <SkeletonBlock $width="calc(var(--space-16) * 0.75)" $height="var(--space-6)" />
                   <SkeletonGroup>
-                    <SkeletonBlock $width="85%" $height="var(--space-3)" />
+                    <SkeletonBlock $width="85%" $height="var(--space-6)" />
                     <SkeletonBlock $width="65%" />
                   </SkeletonGroup>
                   <SkeletonGroup>
-                    <SkeletonBlock $width="90%" $height="var(--space-3)" />
+                    <SkeletonBlock $width="90%" $height="var(--space-6)" />
                     <SkeletonBlock $width="75%" />
                   </SkeletonGroup>
-                  <SkeletonBlock $width="var(--space-16)" $height="var(--space-5)" />
-                  <SkeletonBlock $width="var(--space-10)" $height="var(--space-3)" />
-                  <SkeletonBlock $width="var(--space-6)" $height="var(--space-6)" />
+                  <SkeletonBlock $width="calc(var(--space-16) * 1.5)" $height="var(--space-8)" />
+                  <SkeletonBlock $width="calc(var(--space-16) * 1.25)" $height="var(--space-6)" />
+                  <SkeletonBlock $width="var(--space-8)" $height="var(--space-8)" />
                 </Table.TableRow>
               )}
             />
@@ -139,20 +139,20 @@ export default function StaysSkeleton({ variant, legendPosition }) {
               {cards.map((card) => (
                 <CardList.Card key={card}>
                   <CardList.Row>
-                    <SkeletonBlock $width="var(--space-6)" $height="var(--space-3)" />
+                    <SkeletonBlock $width="var(--space-6)" $height="var(--space-6)" />
                     <SkeletonBlock $width="var(--space-8)" $height="var(--space-8)" />
                   </CardList.Row>
                   <CardList.Group>
-                    <SkeletonBlock $width="calc(var(--space-16) * 1.5)" $height="var(--space-3)" />
+                    <SkeletonBlock $width="calc(var(--space-16) * 1.5)" $height="var(--space-6)" />
                     <SkeletonBlock $width="var(--space-16)" />
                   </CardList.Group>
                   <CardList.Group>
-                    <SkeletonBlock $width="calc(var(--space-16) * 1.75)" $height="var(--space-3)" />
+                    <SkeletonBlock $width="calc(var(--space-16) * 1.75)" $height="var(--space-6)" />
                     <SkeletonBlock $width="calc(var(--space-16) * 1.25)" />
                   </CardList.Group>
                   <CardList.Row>
-                    <SkeletonBlock $width="var(--space-16)" $height="var(--space-5)" />
-                    <SkeletonBlock $width="var(--space-10)" $height="var(--space-3)" />
+                    <SkeletonBlock $width="calc(var(--space-16) * 1.5)" $height="var(--space-8)" />
+                    <SkeletonBlock $width="var(--space-10)" $height="var(--space-6)" />
                   </CardList.Row>
                 </CardList.Card>
               ))}
@@ -161,12 +161,12 @@ export default function StaysSkeleton({ variant, legendPosition }) {
         )}
       </ContentPanel>
       <ChartPanel aria-hidden="true">
-        <SkeletonBlock $width="calc(var(--space-16) * 2.5)" $height="var(--space-5)" />
+        <SkeletonBlock $width="calc(var(--space-16) * 2.5)" $height="var(--space-6)" />
         <ChartLayout $legendPosition={legendPosition}>
           <DonutPlaceholder />
           <LegendPlaceholders>
             {rows.map((row) => (
-              <SkeletonBlock key={row} $width={row % 2 ? "75%" : "90%"} $height="var(--space-3)" />
+              <SkeletonBlock key={row} $width={row % 2 ? "75%" : "90%"} $height="var(--space-6)" />
             ))}
           </LegendPlaceholders>
         </ChartLayout>
