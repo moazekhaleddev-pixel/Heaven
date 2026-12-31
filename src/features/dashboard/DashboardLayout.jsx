@@ -49,7 +49,7 @@ export default function DashboardLayout() {
   } = useCabins({
     select: (cabins) => cabins.length,
   });
-
+  console.log(recentStays,confirmedStays)
   const bookingsNum = toSafeNumber(recentBookings?.length);
   const salesTotal = toSafeNumber(
     recentBookings?.reduce(
@@ -89,10 +89,10 @@ export default function DashboardLayout() {
     );
   return (
     <StyledDashboardLayout>
-      {isLoading ? (
+      {isLoadingPage ? (
         <StatsSkeleton />
       ) : (
-        <Stats isLoading={isLoadingPage}>
+        <Stats>
           <Stat
             icon={CalendarDaysIcon}
             title={"BOOKINGS"}
