@@ -18,7 +18,7 @@ export async function getRecentBookings(date) {
 export async function getRecentStays(date) {
   const { data, error } = await supabase
     .from("bookings")
-    .select("*,guests(full_name)")
+    .select("*,guests(full_name,email,country_flag),cabins(name)")
     .gte("start_date", date)
     .lte("start_date", getToday());
 
