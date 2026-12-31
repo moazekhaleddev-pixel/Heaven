@@ -38,7 +38,7 @@ const Card = styled.section`
 
 const ChartLayout = styled.div`
   display: flex;
-  flex-direction: ${({ $legendPosition }) => $legendPosition === "side" ? "row" : "column"};
+  flex-direction: column;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
@@ -93,7 +93,7 @@ const LegendCount = styled(Text)`
   font-variant-numeric: tabular-nums;
 `;
 
-export default function StayDurationChart({ recentStays, legendPosition }) {
+export default function StayDurationChart({ recentStays }) {
   const data = getStayDurationData(recentStays);
   const total = data.reduce((sum, bucket) => sum + bucket.value, 0);
 
@@ -107,7 +107,7 @@ export default function StayDurationChart({ recentStays, legendPosition }) {
           message="No stays between 2 and 14 nights were found for this period."
         />
       ) : (
-        <ChartLayout $legendPosition={legendPosition}>
+        <ChartLayout>
           <ChartFrame>
             <PieChart responsive width="100%" height="100%" accessibilityLayer>
               <Pie

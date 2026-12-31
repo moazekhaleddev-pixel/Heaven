@@ -113,7 +113,7 @@ const ChartFrame = styled.div`
 
   & .recharts-cartesian-axis-tick-value {
     fill: var(--text-secondary);
-    font-size: var(--text-sm);
+    font-size: var(--text-base);
   }
 `;
 
@@ -168,6 +168,7 @@ export default function SalesChart({ recentBookings, numDays }) {
               axisLine={false}
               tickLine={false}
               interval="preserveStartEnd"
+              tick={{ fill: "var(--text-secondary)" }}
             />
             <YAxis
               domain={[0, "auto"]}
@@ -175,6 +176,7 @@ export default function SalesChart({ recentBookings, numDays }) {
               axisLine={false}
               tickLine={false}
               tickFormatter={(value) => currencyAxis.format(value)}
+              tick={{ fill: "var(--text-secondary)" }}
             />
             <Tooltip
               content={<SalesTooltip />}

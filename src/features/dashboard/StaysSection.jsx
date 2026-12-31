@@ -47,12 +47,11 @@ export default function StaysSection({ todaysStays, recentStays, isLoading }) {
   const showTable = isWide || (!isDesktop && isTablet);
   const isRowLayout = isWide || isDesktop;
   const variant = showTable ? "table" : "cards";
-  const legendPosition = showTable ? "side" : "bottom";
 
   return (
     <SectionGrid $isRowLayout={isRowLayout}>
       {isLoading ? (
-        <StaysSkeleton variant={variant} legendPosition={legendPosition} />
+        <StaysSkeleton variant={variant} />
       ) : (
         <>
           <ContentPanel>
@@ -70,7 +69,7 @@ export default function StaysSection({ todaysStays, recentStays, isLoading }) {
               </CardsArea>
             )}
           </ContentPanel>
-          <StayDurationChart recentStays={recentStays} legendPosition={legendPosition} />
+          <StayDurationChart recentStays={recentStays} />
         </>
       )}
     </SectionGrid>
