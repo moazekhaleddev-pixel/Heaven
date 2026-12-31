@@ -123,7 +123,7 @@ export default function DashboardLayout() {
       <StaysSection
         confirmedStays={confirmedStays}
         recentStays={recentStays}
-        isLoading={isLoadingRecentStays}
+        isLoading={isLoadingPage}
       />
     </StyledDashboardLayout>
   );
