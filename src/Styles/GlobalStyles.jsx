@@ -55,6 +55,8 @@ const GlobalStyles = createGlobalStyle`
   --blue-500: #3b7dd8;
   --blue-600: #2563b5;
 
+  /* Violet */
+  --violet-500:#5B4FD6; 
   /* Success reuses green */
   --success-50:  var(--green-50);
   --success-500: var(--green-500);
@@ -221,7 +223,8 @@ const GlobalStyles = createGlobalStyle`
     --bg-surface:    #17221b;
     --bg-surface-2:  #1e2c23;
     --bg-overlay:    rgba(0, 0, 0, 0.65);
-
+      /* Violet */
+    --violet-500:#5B4FD6; 
     /* Skeleton Loaders (جديد للـ Dark Mode System) */
     --skeleton-base:      #213025;
     --skeleton-highlight: #2c3f32;
@@ -269,7 +272,8 @@ const GlobalStyles = createGlobalStyle`
   --bg-surface:    #17221b;
   --bg-surface-2:  #1e2c23;
   --bg-overlay:    rgba(0, 0, 0, 0.65);
-
+  /* Violet */
+  --violet-500:#5B4FD6; 
   /* Skeleton Loaders (جديد للـ Dark Mode Forced) */
   --skeleton-base:      #213025;
   --skeleton-highlight: #2c3f32;

@@ -9,7 +9,7 @@ import ErrorState from "../../ui/ErrorState";
 import { useGetBookings } from "../../hooks/useGetBookings";
 import Menus from "../../ui/Menus";
 import BookingsEmptyState from "./BookingsEmptyState";
-import BookingsMenu from "./BookingsMenu";
+import BookingsMenu from "../../ui/BookingsMenu";
 const Col = styled.div`
   display: flex;
   flex-direction: column;

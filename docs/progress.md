@@ -47,11 +47,16 @@
 
 - [x] Theme switcher persisting preference in `localStorage` and syncing `data-theme`.
 
+### 9. Dashboard
+
+- [x] Dashboard Stat card component (`src/features/dashboard/Stat.jsx`) — reusable stat card with circular icon, uppercase title, value, and token-based styling; not yet integrated.
+
+- [x] Dashboard Stats flex wrapper (`src/features/dashboard/Stats.jsx`) — responsive flex-wrap container with token-based gap and child sizing; not yet integrated.
+
+- [x] Dashboard Stats UI pieces (`src/features/dashboard/Stat.jsx`, `Stats.jsx`, `StatsSkeleton.jsx`) — reusable stat card, responsive flex wrapper, and 4-card loading skeleton; not yet integrated into DashboardLayout.
 ---
 
 ## In Progress
-
-- [ ] **Dashboard Analytics:** KPIs, sales chart, stay duration chart, and today's activity summary.
 
 ---
 

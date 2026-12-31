@@ -4,14 +4,14 @@ import {
   Info,
   Trash,
 } from "lucide-react";
-import Menu from "../../ui/Menu";
-import Menus from "../../ui/Menus";
-import Modal from "../../ui/Modal";
-import StyledMenuBtn from "../../ui/StyledMenuBtn";
-import Btn from "../../ui/Btn";
-import CheckoutConfirmation from "../../ui/CheckoutConfirmation";
-import Heading from "../../ui/Heading";
-import Text from "../../ui/Text";
+import Menu from "./Menu";
+import Menus from "./Menus";
+import Modal from "./Modal";
+import StyledMenuBtn from "./StyledMenuBtn";
+import Btn from "./Btn";
+import CheckoutConfirmation from "./CheckoutConfirmation";
+import Heading from "./Heading";
+import Text from "./Text";
 import DeleteBooking from "./DeleteBooking";
 import { useNavigate } from "react-router-dom";
 
@@ -92,7 +92,7 @@ export default function BookingsMenu({ id, status }) {
             <Heading as="h2">Check out this Booking?</Heading>
             <Text
               fontSize="var(--text-lg)"
-              style={{ marginBottom: "var(--space-3)" }}
+              margin="0 0 var(--space-3)"
             >
               Booking #{id} will be checked out.
             </Text>

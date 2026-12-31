@@ -12,6 +12,9 @@ export function useCheckOut() {
       queryClient.invalidateQueries({
         queryKey: ["bookings"],
       });
+      queryClient.invalidateQueries({
+        queryKey: ["todaysActivity"],
+      });
     },
     onError: (err) => {
       toast.error(err.message);

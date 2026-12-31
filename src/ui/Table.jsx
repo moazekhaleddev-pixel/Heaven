@@ -2,10 +2,10 @@ import { createContext, useContext } from "react";
 import styled from "styled-components";
 
 const StyledTable = styled.div`
-  border: var(--border);
+  border: ${({ $embedded }) => $embedded ? "none" : "var(--border)"};
   font-size: var(--text-base);
   background-color: var(--bg-surface);
-  border-radius: var(--radius-lg);
+  border-radius: ${({ $embedded }) => $embedded ? 0 : "var(--radius-lg)"};
   overflow-x: auto;
   overflow: auto;
   width: 100%;
@@ -31,14 +31,14 @@ const StyledTable = styled.div`
 const CommonRow = styled.div`
   display: grid;
   grid-template-columns: ${(props) => props.$grid};
-  column-gap: var(--space-6);
+  column-gap: ${({ $embedded }) => $embedded ? "var(--space-1)" : "var(--space-6)"};
   align-items: center;
   transition: none;
   min-width: ${({ $minWidth }) => $minWidth || "104rem"};
 `;
 
 const StyledTableHeader = styled(CommonRow)`
-  padding: var(--space-4) var(--space-6);
+  padding: ${({ $embedded }) => $embedded ? "var(--space-2)" : "var(--space-4) var(--space-6)"};
   color: var(--text-secondary);
   background-color: var(--bg-surface-2);
   border-bottom: var(--border);
@@ -48,7 +48,7 @@ const StyledTableHeader = styled(CommonRow)`
 `;
 
 const StyledTableRow = styled(CommonRow)`
-  padding: var(--space-3) var(--space-6);
+  padding: ${({ $embedded }) => $embedded ? "var(--space-2)" : "var(--space-3) var(--space-6)"};
   background-color: var(--bg-surface);
 
   &:not(:last-child) {
@@ -76,10 +76,10 @@ const Empty = styled.div`
   background-color: var(--bg-surface-2);
   font-size: var(--text-lg);
 `;
-export default function Table({ grid, children, style, minWidth }) {
+export default function Table({ grid, children, style, minWidth, embedded = false }) {
   return (
-    <TableContext.Provider value={{ grid, minWidth }}>
-      <StyledTable style={style} role="table">
+    <TableContext.Provider value={{ grid, minWidth, embedded }}>
+      <StyledTable style={style} role="table" $embedded={embedded}>
         {children}
       </StyledTable>
     </TableContext.Provider>
@@ -87,18 +87,18 @@ export default function Table({ grid, children, style, minWidth }) {
 }
 
 function TableHeader({ children }) {
-  const { grid, minWidth } = useContext(TableContext);
+  const { grid, minWidth, embedded } = useContext(TableContext);
   return (
-    <StyledTableHeader role="rowgroup" as="header" $grid={grid} $minWidth={minWidth}>
+    <StyledTableHeader role="rowgroup" as="header" $grid={grid} $minWidth={minWidth} $embedded={embedded}>
       {children}
     </StyledTableHeader>
   );
 }
 
 function TableRow({ children }) {
-  const { grid, minWidth } = useContext(TableContext);
+  const { grid, minWidth, embedded } = useContext(TableContext);
   return (
-    <StyledTableRow role="row" $grid={grid} $minWidth={minWidth}>
+    <StyledTableRow role="row" $grid={grid} $minWidth={minWidth} $embedded={embedded}>
       {children}
     </StyledTableRow>
   );
